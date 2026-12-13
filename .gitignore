@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+staticfiles/
+*.log
+.DS_Store
+.env
+.idea/
+.vscode/
+data/bookings.jsonl

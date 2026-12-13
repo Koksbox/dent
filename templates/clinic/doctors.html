@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Врачи — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Команда</p>
+    <h1>Наши стоматологи</h1>
+    <p>Специалисты семейной стоматологии «Вершина». Регулярно повышают квалификацию и работают по современным протоколам.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="team-grid">
+      {% for d in doctors %}
+      <a class="team-card" href="{% url 'doctor_detail' d.slug %}">
+        <div class="team-photo">
+          <img src="{{ MEDIA_URL }}{{ d.photo }}" alt="{{ d.name }}" loading="lazy">
+        </div>
+        <div class="team-body">
+          {% if d.tags %}
+          <div class="team-tags">
+            {% for tag in d.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+          </div>
+          {% endif %}
+          <h3>{{ d.name }}</h3>
+          <p class="role">{{ d.role }}</p>
+          <p class="role">Стаж с {{ d.since }}</p>
+          <span class="link" style="color:var(--blue);font-weight:600;font-size:0.9rem;">Подробнее →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

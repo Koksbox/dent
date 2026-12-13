@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c4a8a">
+  <title>{% block title %}Вершина — семейная стоматология{% endblock %}</title>
+  <link rel="icon" href="{% static 'images/logo.png' %}" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=6">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% include 'clinic/partials/navbar.html' %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'clinic/partials/footer.html' %}
+  {% include 'clinic/partials/booking_modal.html' %}
+
+  <div class="mobile-dock" aria-label="Быстрые действия">
+    <a href="tel:{{ contacts.phones.0.tel }}" class="mobile-dock-call">Позвонить</a>
+    <button type="button" class="mobile-dock-book" data-open-booking>Записаться</button>
+  </div>
+
+  <script src="{% static 'js/main.js' %}?v=6" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

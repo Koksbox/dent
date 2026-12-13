@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — панель Вершина</title>
+  <link rel="icon" href="{% static 'images/logo.png' %}" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/panel.css' %}">
+</head>
+<body class="panel-login-body">
+  <form method="post" class="panel-login-card">
+    {% csrf_token %}
+    <div class="panel-login-brand">
+      <img src="{% static 'images/logo.png' %}" alt="">
+      <div>
+        <strong>Вершина</strong>
+        <span>Панель управления сайтом</span>
+      </div>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+      <div class="panel-flash panel-flash--error">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% if form.non_field_errors %}
+      <div class="panel-flash panel-flash--error">{{ form.non_field_errors|striptags }}</div>
+    {% endif %}
+
+    <label class="panel-field">
+      <span>Логин</span>
+      {{ form.username }}
+    </label>
+    <label class="panel-field">
+      <span>Пароль</span>
+      {{ form.password }}
+    </label>
+    <button type="submit" class="panel-btn panel-btn--primary">Войти</button>
+    <a class="panel-login-back" href="{% url 'home' %}">← На сайт</a>
+  </form>
+</body>
+</html>

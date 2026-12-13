@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Вершина — семейная стоматология | Стерлитамак{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img src="{{ MEDIA_URL }}clinic/interior.jpg" alt="">
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <p class="hero-kicker">{{ clinic.name }} · Стерлитамак</p>
+    <h1>{{ clinic.hero_title }}</h1>
+    <p>{{ clinic.hero_subtitle|capfirst }}. {{ clinic.slogan }}.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-light" data-open-booking>Записаться</button>
+      <a href="{% url 'about' %}" class="btn btn-outline-light">О клинике</a>
+    </div>
+    <div class="hero-meta">
+      {% for s in stats %}
+      <div>
+        <strong>{{ s.value }}</strong>
+        <span>{{ s.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">О клинике</p>
+        <h2>{{ clinic.slogan }}</h2>
+      </div>
+      <p class="section-lead">{{ clinic.lead }}</p>
+    </div>
+    <div class="essence-grid essence-grid--4">
+      {% for v in values %}
+      <div class="essence-card">
+        <span class="num">{{ v.num }}</span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="promo-box">
+      <div class="promo-box-main">
+        <p class="eyebrow">Актуальная акция</p>
+        <h2>{{ promo.title }}</h2>
+        <p class="promo-brand">{{ promo.brand }}</p>
+        <ul class="promo-list">
+          {% for item in promo.items %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <p class="promo-badge">{{ promo.badge }}</p>
+      </div>
+      <div class="promo-box-side">
+        <p class="promo-price-label">всего</p>
+        <p class="promo-price">{{ promo.price }}</p>
+        <button type="button" class="btn btn-primary" data-open-booking>Записаться</button>
+        <a href="{% url 'service_detail' 'prosthetics' %}" class="btn btn-ghost">Подробнее</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Разделы</p>
+        <h2>Что посмотреть дальше</h2>
+      </div>
+    </div>
+    <div class="essence-grid">
+      <a class="essence-card" href="{% url 'doctors' %}">
+        <span class="num">01</span>
+        <h3>Врачи</h3>
+        <p>{% for d in doctors_preview %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %} и другие специалисты.</p>
+        <span class="link">Смотреть команду →</span>
+      </a>
+      <a class="essence-card" href="{% url 'services' %}">
+        <span class="num">02</span>
+        <h3>Услуги</h3>
+        <p>{% for s in services_preview %}{{ s.title }}{% if not forloop.last %}; {% endif %}{% endfor %}.</p>
+        <span class="link">К услугам →</span>
+      </a>
+      <a class="essence-card" href="{% url 'reviews' %}">
+        <span class="num">03</span>
+        <h3>Отзывы</h3>
+        <p>Реальные истории пациентов с Яндекс, 2ГИС и ПроДокторов.</p>
+        <span class="link">Читать отзывы →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <h2>{{ diagnostic.title }}</h2>
+      <p>{{ diagnostic.text|truncatewords:28 }}</p>
+    </div>
+    <a href="tel:{{ contacts.phones.0.tel }}" class="btn btn-light">{{ contacts.phones.0.label }}</a>
+  </div>
+</section>
+{% endblock %}

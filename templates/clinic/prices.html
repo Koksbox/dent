@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}Цены — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Прайс-лист</p>
+    <h1>Цены на услуги</h1>
+    <p>{{ intro }}</p>
+  </div>
+</section>
+
+<section class="section price-highlights-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Сразу видно</p>
+        <h2>Фиксированные и акционные цены</h2>
+      </div>
+      <p class="section-lead">Для тех, кто уже знает, зачем приходит — без лишней простыни текста.</p>
+    </div>
+    <div class="price-highlights">
+      {% for item in highlights %}
+      <a class="price-highlight-card" href="{% url 'service_detail' item.link %}">
+        {% if item.badge %}<span class="price-badge">{{ item.badge }}</span>{% endif %}
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.note }}</p>
+        <strong>{{ item.price }}</strong>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted" id="priceList">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Полный список</p>
+        <h2>Прайс по направлениям</h2>
+      </div>
+      <p class="section-lead">Ищите по названию или листайте группы. «От» — ориентир до осмотра.</p>
+    </div>
+
+    <div class="price-toolbar" data-price-catalog>
+      <label class="sr-only" for="priceSearch">Поиск по прайсу</label>
+      <input
+        id="priceSearch"
+        class="catalog-search-input"
+        type="search"
+        placeholder="Кариес, имплант, чистка, брекеты…"
+        autocomplete="off"
+        data-price-search
+      >
+      <div class="catalog-filters" role="tablist" aria-label="Фильтры прайса">
+        {% for f in filters %}
+        <button
+          type="button"
+          class="filter-chip{% if f.id == 'all' %} is-active{% endif %}"
+          data-price-filter="{{ f.id }}"
+          aria-pressed="{% if f.id == 'all' %}true{% else %}false{% endif %}"
+        >{{ f.label }}</button>
+        {% endfor %}
+      </div>
+      <div class="catalog-categories" aria-label="Направления прайса">
+        <button type="button" class="category-pill is-active" data-price-category="all" aria-pressed="true">Все направления</button>
+        {% for g in groups %}
+        <button type="button" class="category-pill" data-price-category="{{ g.id }}" aria-pressed="false">{{ g.title }}</button>
+        {% endfor %}
+      </div>
+      <p class="catalog-hint" data-price-count></p>
+    </div>
+
+    <div class="price-groups" data-price-groups>
+      {% for group in groups %}
+      <section class="price-group" data-price-group data-category="{{ group.id }}">
+        <div class="price-group-head">
+          <h3>{{ group.title }}</h3>
+          <a href="{% url 'service_detail' group.link %}">Подробнее о направлении →</a>
+        </div>
+        <div class="price-table" role="table" aria-label="{{ group.title }}">
+          <div class="price-row price-row-head" role="row">
+            <span role="columnheader">Услуга</span>
+            <span role="columnheader">Цена</span>
+          </div>
+          {% for item in group.items %}
+          <a
+            class="price-row"
+            role="row"
+            href="{% url 'service_detail' group.link %}"
+            data-price-item
+            data-category="{{ group.id }}"
+            data-priced="{{ item.priced|yesno:'1,0' }}"
+            data-promo="{{ item.promo|yesno:'1,0' }}"
+            data-search="{{ item.title|lower }} {{ item.note|lower }} {{ item.keywords|lower }}"
+          >
+            <span class="price-row-main" role="cell">
+              <strong>{{ item.title }}</strong>
+              <small>{{ item.note }}</small>
+            </span>
+            <span class="price-row-cost" role="cell">
+              {% if item.promo %}<span class="price-badge">акция</span>{% endif %}
+              <b>{{ item.price }}</b>
+            </span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+
+    <div class="catalog-empty" data-price-empty hidden>
+      <h3>Ничего не нашлось</h3>
+      <p>Попробуйте «кариес», «имплант», «чистка» или сбросьте фильтр.</p>
+      <button type="button" class="btn btn-ghost" data-price-reset>Сбросить</button>
+    </div>
+
+    <p class="price-disclaimer">
+      Ориентиры не являются публичной офертой. Итоговая стоимость согласуется до начала лечения.
+      Нужна точная цифра под ваш случай —
+      <button type="button" class="text-link-btn" data-open-booking>запишитесь на диагностику</button>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="promo-box">
+      <div class="promo-box-main">
+        <p class="eyebrow">Акция</p>
+        <h2>{{ promo.title }}</h2>
+        <p class="promo-brand">{{ promo.brand }}</p>
+        <ul class="promo-list">
+          {% for item in promo.items %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <p class="promo-badge">{{ promo.badge }}</p>
+      </div>
+      <div class="promo-box-side">
+        <p class="promo-price-label">всего</p>
+        <p class="promo-price">{{ promo.price }}</p>
+        <button type="button" class="btn btn-primary" data-open-booking>Записаться</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <h2>{{ diagnostic.title }}</h2>
+      <p>{{ diagnostic.text|truncatewords:28 }}</p>
+    </div>
+    <button type="button" class="btn btn-light" data-open-booking>Узнать стоимость</button>
+  </div>
+</section>
+{% endblock %}

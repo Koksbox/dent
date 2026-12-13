@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Документы — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Правовая информация</p>
+    <h1>Документы</h1>
+    <p>Реквизиты, лицензия, госгарантии, налоговый вычет, правила для пациентов и политика обработки персональных данных.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="essence-grid">
+      {% for doc in documents %}
+      <a class="essence-card" href="{% url 'document_detail' doc.slug %}">
+        <span class="num">0{{ forloop.counter }}</span>
+        <h3>{{ doc.title }}</h3>
+        <p>{{ doc.short }}</p>
+        <span class="link">Открыть →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

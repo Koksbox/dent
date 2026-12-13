@@ -1,0 +1,70 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{% url 'home' %}" class="brand">
+      {% include 'clinic/partials/logo.html' %}
+      <span class="brand-text">
+        <span class="brand-name">Вершина</span>
+        <span class="brand-sub">семейная стоматология</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Основное меню">
+      <a href="{% url 'services' %}" class="{% if 'service' in request.resolver_match.url_name or request.resolver_match.url_name == 'prices' %}is-active{% endif %}">Услуги</a>
+      <a href="{% url 'doctors' %}" class="{% if 'doctor' in request.resolver_match.url_name %}is-active{% endif %}">Врачи</a>
+      <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">О клинике</a>
+      <a href="{% url 'contacts' %}" class="{% if request.resolver_match.url_name == 'contacts' %}is-active{% endif %}">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-primary header-cta" data-open-booking>Записаться</button>
+      <button class="burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Меню">
+        <svg class="burger-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="burger-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-panel" id="mobileNav" hidden>
+  <nav class="menu-panel-inner" aria-label="Дополнительное меню">
+    <div class="menu-panel-group menu-panel-primary">
+      <p class="menu-panel-label">Разделы</p>
+      <div class="menu-panel-links">
+        <a href="{% url 'services' %}">Услуги</a>
+        <a href="{% url 'doctors' %}">Врачи</a>
+        <a href="{% url 'about' %}">О клинике</a>
+        <a href="{% url 'contacts' %}">Контакты</a>
+      </div>
+    </div>
+
+    <div class="menu-panel-group">
+      <p class="menu-panel-label">Клиника</p>
+      <div class="menu-panel-links">
+        <a href="{% url 'prices' %}">Цены</a>
+        <a href="{% url 'reviews' %}">Отзывы</a>
+        <a href="{% url 'blog' %}">Блог</a>
+        <a href="{% url 'documents' %}">Документы</a>
+      </div>
+    </div>
+
+    <div class="menu-panel-group">
+      <p class="menu-panel-label">Документы</p>
+      <div class="menu-panel-links">
+        <a href="{% url 'gosgaranty' %}">Госгарантии</a>
+        <a href="{% url 'nalog' %}">Налоговый вычет</a>
+        <a href="{% url 'privacy' %}">Конфиденциальность</a>
+        <a href="{% url 'agreement' %}">Согласие на ПДн</a>
+      </div>
+    </div>
+
+    <div class="menu-panel-foot">
+      <button type="button" class="btn btn-primary menu-panel-cta" data-open-booking>Записаться</button>
+      <a href="tel:{{ contacts.phones.0.tel }}" class="menu-panel-phone">{{ contacts.phones.0.label }}</a>
+      <a href="{% url 'panel_login' %}" class="menu-panel-login">Вход</a>
+    </div>
+  </nav>
+</div>

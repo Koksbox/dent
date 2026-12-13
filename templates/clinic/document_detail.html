@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }} — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ page.eyebrow }} · <a href="{% url 'documents' %}" style="color:var(--blue);">Все документы</a></p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.lead }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container doc-content">
+    {% for section in page.sections %}
+    <article class="support-panel" style="margin-bottom:1rem;">
+      <h2>{{ section.title }}</h2>
+
+      {% if section.paragraphs %}
+      <div class="stack-sm" style="margin-top:0.85rem;">
+        {% for p in section.paragraphs %}
+        <p style="color:var(--muted);">{{ p }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if section.items %}
+      <ul class="doc-list" style="margin-top:0.85rem;">
+        {% for item in section.items %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if section.faqs %}
+      <div class="stack-sm" style="margin-top:0.85rem;">
+        {% for faq in section.faqs %}
+        <div>
+          <p style="font-weight:700;color:var(--black);">{{ faq.q }}</p>
+          <p style="color:var(--muted);margin-top:0.35rem;">{{ faq.a }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+
+    <p style="margin-top:1.5rem;color:var(--muted);">
+      Другие документы:
+      {% for doc in documents %}
+        {% if doc.slug != slug %}
+        <a href="{% url 'document_detail' doc.slug %}" style="color:var(--blue);">{{ doc.title }}</a>{% if not forloop.last %} · {% endif %}
+        {% endif %}
+      {% endfor %}
+    </p>
+  </div>
+</section>
+{% endblock %}

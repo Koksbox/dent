@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="{% url 'home' %}" class="brand brand-footer">
+          {% include 'clinic/partials/logo.html' %}
+          <span class="brand-text">
+            <span class="brand-name">Вершина</span>
+            <span class="brand-sub">семейная стоматология</span>
+          </span>
+        </a>
+        <p>{{ clinic.slogan }}. {{ clinic.tagline|capfirst }} в Стерлитамаке — от профилактики до имплантации.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        {% for s in services_nav %}
+        <a href="{% url 'service_detail' s.slug %}">{{ s.title }}</a>
+        {% endfor %}
+        <a href="{% url 'prices' %}">Цены / прайс</a>
+      </div>
+      <div class="footer-col">
+        <h4>Клиника</h4>
+        <a href="{% url 'about' %}">О клинике</a>
+        <a href="{% url 'doctors' %}">Врачи</a>
+        <a href="{% url 'reviews' %}">Отзывы</a>
+        <a href="{% url 'blog' %}">Блог</a>
+        <a href="{% url 'documents' %}">Документы</a>
+        <a href="{% url 'gosgaranty' %}">Госгарантии</a>
+        <a href="{% url 'nalog' %}">Налоговый вычет</a>
+        <a href="{% url 'contacts' %}">Контакты</a>
+        <a href="tel:{{ contacts.phones.0.tel }}">{{ contacts.phones.0.label }}</a>
+        <a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} {{ clinic.name }}</span>
+      <span>
+        <a href="{% url 'privacy' %}">Конфиденциальность</a>
+        ·
+        <a href="{% url 'agreement' %}">Согласие на ПДн</a>
+      </span>
+    </div>
+  </div>
+</footer>

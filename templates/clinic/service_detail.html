@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }} — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">
+      <a href="{% url 'services' %}" style="color:var(--blue);">Все услуги</a>
+      · {{ page.eyebrow }}
+    </p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.lead }}</p>
+    {% if direction and direction.price_note %}
+    <p class="service-detail-note">{{ direction.price_note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if related %}
+<section class="section section-muted" style="padding-top:0;">
+  <div class="container">
+    <div class="related-panel">
+      <div class="related-panel-head">
+        <div>
+          <p class="eyebrow">В этом направлении</p>
+          <h2>Конкретные услуги</h2>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-booking>Записаться</button>
+      </div>
+      <div class="related-list">
+        {% for item in related %}
+        <article class="related-item" id="svc-{{ item.id }}">
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.desc }}</p>
+          </div>
+          <div class="related-item-side">
+            {% if 'акция' in item.tags %}<span class="service-item-badge">Акция</span>{% endif %}
+            <strong>{{ item.price }}</strong>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow">Ориентиры</p>
+      <h2 style="margin-bottom:1rem;">{{ page.signs_title }}</h2>
+      <ul class="plain-list">
+        {% for item in page.signs %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="support-panel">
+      <h2>{{ page.danger_title }}</h2>
+      <p style="color:var(--muted);margin-top:0.75rem;">{{ page.danger_text }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Процесс</p>
+        <h2>{{ page.steps_title }}</h2>
+      </div>
+    </div>
+    <div class="feature-board feature-board--steps">
+      {% for step in page.steps %}
+      <article class="feature-card feature-card--step">
+        <span class="feature-card-num">{{ forloop.counter|stringformat:"02d" }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Частые вопросы</h2>
+      </div>
+    </div>
+    <div class="support-panel faq" style="max-width:52rem;">
+      {% for item in page.faq %}
+      <details {% if forloop.first %}open{% endif %}>
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Другие направления</p>
+        <h2>Может подойти ещё</h2>
+      </div>
+      <a href="{% url 'services' %}" class="btn btn-ghost">Весь каталог</a>
+    </div>
+    <div class="other-dirs">
+      {% for s in services %}
+      {% if s.slug != slug %}
+      <a class="other-dir-card" href="{% url 'service_detail' s.slug %}">
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.short }}</p>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <h2>Запишитесь на диагностику</h2>
+      <p>Расскажем варианты, сроки и стоимость — решение всегда за вами.</p>
+    </div>
+    <button type="button" class="btn btn-light" data-open-booking>Записаться</button>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,132 @@
+/* Дополнения к оригинальному main.css для упрощённых блоков */
+
+.acquaintance-facts--grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.4rem;
+  padding: 4rem 0 8rem;
+}
+
+.acquaintance-facts-simple .acquaintance-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 3.2rem;
+  background: var(--bg-light);
+  border-radius: var(--radius);
+}
+
+.reviews-platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+  padding: 2rem 0 8rem;
+}
+
+.reviews-platform-card--static {
+  background: var(--bg-light);
+  border-radius: var(--radius);
+  padding: 3.2rem 2.4rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 28rem;
+}
+
+.reviews-platform-card--static .acquaintance-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 100%;
+}
+
+.reviews-platform-card--static .review-score,
+.reviews-platform-card--static .review-score-black {
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  font-size: 8rem;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .acquaintance-facts--grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .reviews-platforms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .acquaintance-facts--grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mobile-menu a {
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.mobile-booking {
+  align-self: flex-start;
+}
+
+/* Ensure intro photos fade */
+.intro-photo {
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+.intro-photo.is-active {
+  opacity: 1;
+}
+
+/* Before/after clip default */
+.before-after-after {
+  clip-path: inset(0 0 0 50%);
+}
+
+.before-after-divider {
+  left: 50%;
+}
+
+/* Inner pages — always show solid navbar */
+.page-inner .navbar .logo-main,
+.page-inner .navbar .logo-main span,
+.page-inner .navbar .nav-links a {
+  color: #1a1a1a;
+}
+
+.page-inner .navbar .logo-sub {
+  color: #666;
+}
+
+.page-inner .navbar::before {
+  transform: translateY(0);
+}
+
+.page-inner .nav-phone-btn {
+  background: rgba(0, 0, 0, .06);
+}
+
+.page-inner .nav-phone-btn svg {
+  stroke: #1a1a1a;
+}
+
+.page-inner .btn-booking {
+  background: #fb8318;
+  color: #fff;
+}
+
+.page-inner .burger-btn svg {
+  stroke: #1a1a1a;
+}

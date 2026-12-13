@@ -1,0 +1,72 @@
+{% extends 'panel/base.html' %}
+
+{% block title %}Обзор{% endblock %}
+{% block page_title %}Обзор{% endblock %}
+{% block page_lead %}<p class="panel-lead">Сводка по сайту и новым заявкам</p>{% endblock %}
+
+{% block content %}
+<section class="panel-stats">
+  <article class="panel-stat">
+    <span>Новые заявки</span>
+    <strong>{{ new_bookings }}</strong>
+  </article>
+  <article class="panel-stat">
+    <span>Всего заявок</span>
+    <strong>{{ bookings_total }}</strong>
+  </article>
+  <article class="panel-stat">
+    <span>Направления</span>
+    <strong>{{ directions_count }}</strong>
+  </article>
+  <article class="panel-stat">
+    <span>Услуги</span>
+    <strong>{{ services_count }}</strong>
+  </article>
+  <article class="panel-stat">
+    <span>Врачи</span>
+    <strong>{{ doctors_count }}</strong>
+  </article>
+</section>
+
+<section class="panel-card">
+  <div class="panel-card-head">
+    <h2>Последние заявки</h2>
+    <a href="{% url 'panel_bookings' %}" class="panel-btn panel-btn--ghost">Все заявки</a>
+  </div>
+  {% if recent_bookings %}
+  <div class="panel-table-wrap">
+    <table class="panel-table">
+      <thead>
+        <tr>
+          <th>Когда</th>
+          <th>Имя</th>
+          <th>Телефон</th>
+          <th>Статус</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in recent_bookings %}
+        <tr>
+          <td>{{ b.created_at|date:"d.m.Y H:i" }}</td>
+          <td>{{ b.name }}</td>
+          <td><a href="tel:{{ b.phone }}">{{ b.phone }}</a></td>
+          <td><span class="panel-badge panel-badge--{{ b.status }}">{{ b.get_status_display }}</span></td>
+          <td><a href="{% url 'panel_booking_edit' b.pk %}">Открыть</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="panel-empty">Заявок пока нет.</p>
+  {% endif %}
+</section>
+
+<section class="panel-quick">
+  <a href="{% url 'panel_settings' %}">Настройки и контакты</a>
+  <a href="{% url 'panel_catalog' %}">Цены услуг</a>
+  <a href="{% url 'panel_doctors' %}">Врачи</a>
+  <a href="{% url 'panel_promo' %}">Акция</a>
+</section>
+{% endblock %}

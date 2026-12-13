@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c4a8a">
+  <title>{% block title %}Панель{% endblock %} — Вершина</title>
+  <link rel="icon" href="{% static 'images/logo.png' %}" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/panel.css' %}?v=3">
+</head>
+<body class="panel-body">
+  <div class="panel-overlay" data-panel-close hidden></div>
+
+  <aside class="panel-sidebar" id="panelSidebar">
+    <div class="panel-sidebar-top">
+      <a class="panel-brand" href="{% url 'panel_dashboard' %}">
+        <img src="{% static 'images/logo.png' %}" alt="">
+        <span>Вершина<br><small>панель управления</small></span>
+      </a>
+      <button type="button" class="panel-sidebar-close" data-panel-close aria-label="Закрыть меню">×</button>
+    </div>
+
+    <nav class="panel-nav">
+      <p class="panel-nav-label">Главное</p>
+      <a href="{% url 'panel_dashboard' %}" class="{% if nav == 'dashboard' %}is-active{% endif %}">Обзор</a>
+      <a href="{% url 'panel_bookings' %}" class="{% if nav == 'bookings' %}is-active{% endif %}">Заявки</a>
+      <a href="{% url 'panel_settings' %}" class="{% if nav == 'settings' %}is-active{% endif %}">Настройки сайта</a>
+      <a href="{% url 'panel_promo' %}" class="{% if nav == 'promo' %}is-active{% endif %}">Акция</a>
+
+      <p class="panel-nav-label">Услуги</p>
+      <a href="{% url 'panel_directions' %}" class="{% if nav == 'directions' %}is-active{% endif %}">Направления</a>
+      <a href="{% url 'panel_catalog' %}" class="{% if nav == 'catalog' %}is-active{% endif %}">Конкретные услуги</a>
+      <a href="{% url 'panel_steps' %}" class="{% if nav == 'steps' %}is-active{% endif %}">Шаги приёма</a>
+      <a href="{% url 'panel_service_faq' %}" class="{% if nav == 'service_faq' %}is-active{% endif %}">FAQ направлений</a>
+
+      <p class="panel-nav-label">Прайс</p>
+      <a href="{% url 'panel_price_groups' %}" class="{% if nav == 'price_groups' %}is-active{% endif %}">Группы</a>
+      <a href="{% url 'panel_price_items' %}" class="{% if nav == 'price_items' %}is-active{% endif %}">Позиции</a>
+      <a href="{% url 'panel_price_highlights' %}" class="{% if nav == 'price_highlights' %}is-active{% endif %}">Якоря</a>
+
+      <p class="panel-nav-label">Контент</p>
+      <a href="{% url 'panel_doctors' %}" class="{% if nav == 'doctors' %}is-active{% endif %}">Врачи</a>
+      <a href="{% url 'panel_situations' %}" class="{% if nav == 'situations' %}is-active{% endif %}">Ситуации</a>
+      <a href="{% url 'panel_stats' %}" class="{% if nav == 'stats' %}is-active{% endif %}">Цифры</a>
+      <a href="{% url 'panel_values' %}" class="{% if nav == 'values' %}is-active{% endif %}">Ценности</a>
+      <a href="{% url 'panel_about_features' %}" class="{% if nav == 'about_features' %}is-active{% endif %}">О клинике</a>
+      <a href="{% url 'panel_diagnostic' %}" class="{% if nav == 'diagnostic' %}is-active{% endif %}">Диагностика</a>
+      <a href="{% url 'panel_faq' %}" class="{% if nav == 'faq' %}is-active{% endif %}">Общий FAQ</a>
+      <a href="{% url 'panel_platforms' %}" class="{% if nav == 'platforms' %}is-active{% endif %}">Площадки отзывов</a>
+      <a href="{% url 'panel_quotes' %}" class="{% if nav == 'quotes' %}is-active{% endif %}">Цитаты</a>
+      <a href="{% url 'panel_documents' %}" class="{% if nav == 'documents' %}is-active{% endif %}">Документы</a>
+      <a href="{% url 'panel_blog' %}" class="{% if nav == 'blog' %}is-active{% endif %}">Блог</a>
+    </nav>
+
+    <div class="panel-sidebar-foot">
+      <a href="{% url 'home' %}" target="_blank" rel="noopener">Открыть сайт ↗</a>
+      <form method="post" action="{% url 'panel_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="panel-main">
+    <header class="panel-mobile-bar">
+      <button type="button" class="panel-menu-btn" data-panel-open aria-controls="panelSidebar" aria-expanded="false" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="panel-mobile-brand" href="{% url 'panel_dashboard' %}">
+        <img src="{% static 'images/logo.png' %}" alt="">
+        <strong>Панель</strong>
+      </a>
+      <span class="panel-mobile-user">{{ request.user.username }}</span>
+    </header>
+
+    <header class="panel-top">
+      <div>
+        <h1>{% block page_title %}Панель{% endblock %}</h1>
+        {% block page_lead %}{% endblock %}
+      </div>
+      <div class="panel-top-user">{{ request.user.username }}</div>
+    </header>
+
+    {% if messages %}
+    <div class="panel-messages">
+      {% for message in messages %}
+      <div class="panel-flash panel-flash--{{ message.tags|default:'info' }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="panel-content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const overlay = document.querySelector('[data-panel-close]');
+      const openBtn = document.querySelector('[data-panel-open]');
+      const closeBtns = document.querySelectorAll('[data-panel-close]');
+
+      const setOpen = (open) => {
+        body.classList.toggle('is-panel-open', open);
+        if (overlay) overlay.hidden = !open;
+        if (openBtn) openBtn.setAttribute('aria-expanded', String(open));
+      };
+
+      openBtn?.addEventListener('click', () => setOpen(true));
+      closeBtns.forEach((btn) => btn.addEventListener('click', () => setOpen(false)));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+  </script>
+</body>
+</html>

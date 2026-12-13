@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Услуги — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Услуги</p>
+    <h1>Выберите направление</h1>
+    <p>Сначала направление, внутри него — конкретные услуги и цены. Без путаницы.</p>
+  </div>
+</section>
+
+<section class="section section-muted catalog-section">
+  <div class="container" id="servicesCatalog" data-catalog>
+    <div class="catalog-toolbar">
+      <div class="catalog-search">
+        <label class="sr-only" for="serviceSearch">Поиск услуг</label>
+        <input
+          id="serviceSearch"
+          class="catalog-search-input"
+          type="search"
+          placeholder="Кариес, имплант, чистка, брекеты…"
+          autocomplete="off"
+          data-catalog-search
+        >
+        <p class="catalog-hint" data-catalog-count></p>
+      </div>
+
+      <nav class="catalog-jump" aria-label="Направления">
+        <a class="catalog-jump-link" href="#dir-all" data-catalog-jump="all">Все</a>
+        {% for g in groups %}
+        <a class="catalog-jump-link" href="#dir-{{ g.slug }}" data-catalog-jump="{{ g.slug }}">{{ g.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="service-groups" data-catalog-groups>
+      {% for g in groups %}
+      <section
+        class="service-group"
+        id="dir-{{ g.slug }}"
+        data-catalog-group
+        data-slug="{{ g.slug }}"
+        data-search="{{ g.title|lower }} {{ g.short|lower }} {{ g.keywords|default:''|lower }}"
+      >
+        <header class="service-group-head">
+          <div>
+            <p class="service-group-eyebrow">Направление {{ forloop.counter|stringformat:"02d" }}</p>
+            <h2>{{ g.title }}</h2>
+            <p>{{ g.short }}</p>
+          </div>
+          <div class="service-group-actions">
+            {% if g.price_note %}<span class="service-group-note">{{ g.price_note }}</span>{% endif %}
+            <a class="btn btn-ghost" href="{% url 'service_detail' g.slug %}">О направлении</a>
+          </div>
+        </header>
+
+        <div class="service-group-list">
+          {% for item in g.items %}
+          <a
+            class="service-item"
+            href="{% url 'service_detail' item.page %}#svc-{{ item.id }}"
+            data-catalog-item
+            data-slug="{{ g.slug }}"
+            data-tags="{{ item.tags|join:',' }}"
+            data-search="{{ item.title|lower }} {{ item.desc|lower }} {{ item.keywords|lower }} {{ item.tags|join:' '|lower }} {{ g.title|lower }}"
+          >
+            <div class="service-item-main">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.desc }}</p>
+            </div>
+            <div class="service-item-side">
+              {% if 'акция' in item.tags %}<span class="service-item-badge">Акция</span>{% endif %}
+              <strong>{{ item.price }}</strong>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+
+    <div class="catalog-empty" data-catalog-empty hidden>
+      <h3>Ничего не нашлось</h3>
+      <p>Попробуйте «кариес», «имплант», «чистка» или «прикус» — или сбросьте поиск.</p>
+      <button type="button" class="btn btn-ghost" data-catalog-reset>Сбросить</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Не уверены, куда</p>
+        <h2>Выберите ситуацию</h2>
+      </div>
+    </div>
+    <div class="situations-grid situations-grid--compact">
+      {% for sit in situations %}
+      <a class="situation-card" href="{% url 'service_detail' sit.link %}">
+        <h3>{{ sit.title }}</h3>
+        <ul>
+          {% for item in sit.items|slice:":3" %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="promo-box">
+      <div class="promo-box-main">
+        <p class="eyebrow">Акция</p>
+        <h2>{{ promo.title }}</h2>
+        <p class="promo-brand">{{ promo.brand }}</p>
+        <ul class="promo-list">
+          {% for item in promo.items %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <p class="promo-badge">{{ promo.badge }}</p>
+      </div>
+      <div class="promo-box-side">
+        <p class="promo-price-label">всего</p>
+        <p class="promo-price">{{ promo.price }}</p>
+        <button type="button" class="btn btn-primary" data-open-booking>Записаться</button>
+        <a href="{% url 'prices' %}" class="btn btn-ghost">Прайс-лист</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

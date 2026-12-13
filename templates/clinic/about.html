@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}О клинике — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">О нас</p>
+    <h1>Семейная стоматологическая клиника «Вершина»</h1>
+    <p>{{ clinic.lead }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Почему к нам возвращаются</p>
+        <h2>Наши ценности</h2>
+      </div>
+    </div>
+    <div class="essence-grid essence-grid--4">
+      {% for v in values %}
+      <div class="essence-card">
+        <span class="num">{{ v.num }}</span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Возможности</p>
+        <h2>Технологии и подход</h2>
+      </div>
+      <p class="section-lead">{{ clinic.about_extra }}</p>
+    </div>
+    <div class="essence-grid">
+      {% for f in about_features %}
+      <div class="essence-card">
+        <span class="num">0{{ forloop.counter }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Открытость</p>
+        <h2>Реквизиты и лицензия</h2>
+      </div>
+      <p class="section-lead">Вся нормативная документация клиники доступна публично.</p>
+    </div>
+    <div class="support-panel">
+      <p style="font-weight:700;color:var(--black);">ООО «Вершина-Мед»</p>
+      <p style="color:var(--muted);margin-top:0.5rem;">{{ contacts.legal }}</p>
+      <p style="color:var(--muted);margin-top:0.35rem;">{{ contacts.license }}</p>
+      <p style="color:var(--muted);margin-top:0.35rem;">
+        {{ contacts.address }} · {{ contacts.phones.0.label }} · {{ contacts.email }}
+      </p>
+      <p style="margin-top:1rem;">
+        <a href="{% url 'document_detail' 'license' %}" style="color:var(--blue);">Подробнее о лицензии →</a>
+        ·
+        <a href="{% url 'documents' %}" style="color:var(--blue);">Все документы</a>
+        ·
+        <a href="{% url 'gosgaranty' %}" style="color:var(--blue);">Госгарантии</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <h2>Мы ждём вас в «Вершине»</h2>
+      <p>{{ contacts.address }} · {{ contacts.phones.0.label }}</p>
+    </div>
+    <a href="{% url 'contacts' %}" class="btn btn-light">Контакты</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Блог — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">#Блог</p>
+    <h1>Полезные статьи о лечении зубов</h1>
+    <p>{{ intro }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if posts %}
+    <div class="essence-grid">
+      {% for post in posts %}
+      <a class="essence-card" href="{% url 'blog_detail' post.slug %}">
+        <span class="num">{{ post.date }}</span>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.short }}</p>
+        <span class="link">Читать →</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="support-panel">
+      <h2>Скоро здесь появятся статьи</h2>
+      <p style="color:var(--muted);margin-top:0.75rem;">
+        Пока раздел готовится. Загляните в каталог услуг или запишитесь на диагностику —
+        врач ответит на вопросы лично.
+      </p>
+      <div class="hero-actions" style="margin-top:1.25rem;">
+        <a href="{% url 'services' %}" class="btn btn-primary">К услугам</a>
+        <button type="button" class="btn btn-ghost" data-open-booking>Записаться</button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

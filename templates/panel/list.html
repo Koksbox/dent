@@ -1,0 +1,64 @@
+{% extends 'panel/base.html' %}
+{% load panel_extras %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block page_title %}{{ page_title }}{% endblock %}
+{% block page_lead %}{% if page_lead %}<p class="panel-lead">{{ page_lead }}</p>{% endif %}{% endblock %}
+
+{% block content %}
+<div class="panel-toolbar">
+  <p class="panel-count">{% if paginator %}{{ paginator.count }}{% else %}{{ object_list|length }}{% endif %} записей</p>
+  {% if create_url %}
+  <a href="{{ create_url }}" class="panel-btn panel-btn--primary">Добавить</a>
+  {% endif %}
+</div>
+
+<section class="panel-card">
+  {% if object_list %}
+  <div class="panel-table-wrap">
+    <table class="panel-table">
+      <thead>
+        <tr>
+          {% for col in columns %}<th>{{ col }}</th>{% endfor %}
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for obj in object_list %}
+        <tr>
+          {% for field in row_fields %}
+          <td>
+            {% with value=obj|getattribute:field %}
+              {% if field == 'is_active' or field == 'is_published' or field == 'promo' or field == 'priced' %}
+                {{ value|yesno_ru }}
+              {% else %}
+                {{ value }}
+              {% endif %}
+            {% endwith %}
+          </td>
+          {% endfor %}
+          <td class="panel-row-actions">
+            <a href="{% url edit_url_name obj.pk %}">Изменить</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="panel-empty">Пока пусто. Добавьте первую запись.</p>
+  {% endif %}
+</section>
+
+{% if is_paginated %}
+<nav class="panel-pagination">
+  {% if page_obj.has_previous %}
+  <a href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+  {% endif %}
+  <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+  <a href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

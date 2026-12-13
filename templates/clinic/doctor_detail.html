@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ doctor.name }} — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><a href="{% url 'doctors' %}" style="color:var(--blue);">← Все врачи</a></p>
+    <h1>{{ doctor.name }}</h1>
+    <p>{{ doctor.role }} · стаж с {{ doctor.since }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container doctor-layout">
+    <div class="doctor-photo-panel">
+      <img src="{{ MEDIA_URL }}{{ doctor.photo }}" alt="{{ doctor.name }}">
+    </div>
+    <div class="stack-md">
+      <div class="support-panel">
+        <h2>О специалисте</h2>
+        {% if doctor.tags %}
+        <div class="team-tags" style="margin:0.75rem 0 1rem;">
+          {% for tag in doctor.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        <p style="color:var(--muted);">{{ doctor.bio }}</p>
+      </div>
+
+      {% if doctor.education %}
+      <div class="support-panel">
+        <h2>Образование</h2>
+        <ul class="plain-list">
+          {% for item in doctor.education %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if doctor.courses %}
+      <div class="support-panel">
+        <h2>Повышение квалификации</h2>
+        <ul class="plain-list">
+          {% for item in doctor.courses %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <button type="button" class="btn btn-primary" data-open-booking>Записаться к врачу</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

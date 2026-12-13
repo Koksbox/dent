@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Отзывы — Вершина{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Репутация</p>
+    <h1>Отзывы пациентов</h1>
+    <p>Мы читаем их с особой теплотой — за каждым отзывом стоит реальная история и ваше доверие.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reviews-grid">
+      {% for p in platforms %}
+      <article class="review-card">
+        <div class="review-top">
+          {% if p.icon %}<img src="{% static p.icon %}" alt="">{% endif %}
+          <strong>{{ p.name }}</strong>
+        </div>
+        <div class="review-score">{{ p.score }}</div>
+        <p><strong>{{ p.count }}</strong><br>{{ p.note }}</p>
+        <a class="btn btn-ghost" href="{{ p.url }}">Смотреть отзывы</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="quote-list">
+      {% for q in quotes %}
+      <blockquote class="quote-card">
+        <p>«{{ q.text }}»</p>
+        <cite>— {{ q.author }}</cite>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
